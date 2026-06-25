@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For You ❤️</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <!-- ============================================ -->
+    <!-- MUSIC PLAYER (floating control)              -->
+    <!-- ============================================ -->
+    <div class="music-control" id="musicControl">
+        <span class="icon">♫</span>
+        <span class="label">music</span>
+        <span class="status" id="musicStatus">▶ playing</span>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- PAGE 0 : Birthday Input (Sandi 180603)      -->
+    <!-- ============================================ -->
+    <div id="page0" class="page active">
+        <div class="bg-hearts" id="bgHearts"></div>
+
+        <div class="input-container">
+            <div class="input-title">Enter the Code</div>
+            <div class="input-sub">masukkan sandi 6 digit</div>
+
+            <div class="digit-display" id="digitDisplay">
+                <div class="digit-slot" data-index="0">_</div>
+                <div class="digit-slot" data-index="1">_</div>
+                <div class="digit-slot" data-index="2">_</div>
+                <div class="digit-slot" data-index="3">_</div>
+                <div class="digit-slot" data-index="4">_</div>
+                <div class="digit-slot" data-index="5">_</div>
+            </div>
+
+            <div class="num-pad">
+                <button class="num-btn" data-value="1">1</button>
+                <button class="num-btn" data-value="2">2</button>
+                <button class="num-btn" data-value="3">3</button>
+                <button class="num-btn" data-value="4">4</button>
+                <button class="num-btn" data-value="5">5</button>
+                <button class="num-btn" data-value="6">6</button>
+                <button class="num-btn" data-value="7">7</button>
+                <button class="num-btn" data-value="8">8</button>
+                <button class="num-btn" data-value="9">9</button>
+                <button class="num-btn zero" data-value="0">0</button>
+            </div>
+
+            <div class="action-row">
+                <button class="action-btn back-btn" id="backBtn">⌫</button>
+                <button class="action-btn submit-btn" id="submitBtn">Unlock</button>
+            </div>
+            <div class="error-msg" id="errorMsg">❌ sandi salah, coba lagi</div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- PAGE 1 : First Heart Animation               -->
+    <!-- ============================================ -->
+    <div id="page1" class="page">
+        <canvas id="canvas1"></canvas>
+        <div class="page1-text">
+            <h1>Hi, Cipa! </h1>
+            <div class="sub">Jangan kebanyakan minum yang manis" ya, soalnya kamu aja udah manis_<</div>
+            <div class="birthday-show" id="birthdayDisplay1">18 · 06 · 03</div>
+        </div>
+        <div class="click-hint">tap anywhere to continue →</div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- PAGE 2 : Second Heart Animation + Foto Love  -->
+    <!-- ============================================ -->
+    <div id="page2" class="page">
+        <canvas id="canvas2"></canvas>
+        <div class="glass-card">
+            <!-- Foto dalam bentuk LOVE (hati) - Bisa di-touch untuk zoom -->
+            <div class="heart-photo-wrapper" id="heartPhotoWrapper">
+                <div class="heart-photo-container" id="heartPhotoContainer">
+                    <svg class="heart-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <clipPath id="heartClip">
+                                <path
+                                    d="M100,176 C100,176 20,110 20,70 C20,40 50,20 80,40 C90,48 96,56 100,64 C104,56 110,48 120,40 C150,20 180,40 180,70 C180,110 100,176 100,176 Z" />
+                            </clipPath>
+                        </defs>
+                        <!-- Bingkai love (glow) -->
+                        <path
+                            d="M100,176 C100,176 20,110 20,70 C20,40 50,20 80,40 C90,48 96,56 100,64 C104,56 110,48 120,40 C150,20 180,40 180,70 C180,110 100,176 100,176 Z"
+                            fill="none" stroke="url(#heartGradient)" stroke-width="4" stroke-dasharray="500"
+                            stroke-dashoffset="0">
+                            <animate attributeName="stroke-dashoffset" from="500" to="0" dur="2s" fill="freeze" />
+                        </path>
+                        <defs>
+                            <linearGradient id="heartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#ff3366;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#ff6699;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Gambar di dalam love (pakai cipa.jpeg) -->
+                        <image href="assets/cipa.png" x="0" y="0" width="200" height="200" clip-path="url(#heartClip)"
+                            preserveAspectRatio="xMidYMid slice" />
+                    </svg>
+                    <!-- Label touch hint -->
+                    <div class="touch-hint">👆 tap to zoom</div>
+                </div>
+            </div>
+            <h1>For You Beautiful Girl</h1>
+            <p>Jangan lupa senyum hari ini ^_^</p>
+            <div class="birthday-show" id="birthdayDisplay2">18 · 06 · 03</div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- MODAL ZOOM untuk foto                        -->
+    <!-- ============================================ -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">✕</button>
+            <div class="modal-image-wrapper">
+                <img src="assets/cipa2.png" alt="Love Zoom" id="modalImage" />
+            </div>
+            <div class="modal-caption">You look gorgeous my bruhh ❤️</div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- AUDIO (pakai file lokal)                     -->
+    <!-- ============================================ -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="assets/Eenie-Meenie.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- ============================================ -->
+    <!-- JAVASCRIPT (urutan penting!)                 -->
+    <!-- ============================================ -->
+    <script src="js/music.js"></script>
+    <script src="js/page1.js"></script>
+    <script src="js/page2.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/modal.js"></script>
+</body>
+
+</html>
